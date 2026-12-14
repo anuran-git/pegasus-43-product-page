@@ -73,6 +73,13 @@ body {
   white-space: nowrap;
 }
 
+/* Fixed height, so the price line is the same size whatever font draws it. */
+.price {
+  flex: none;
+  height: 24px;
+  line-height: 24px;
+}
+
 .name {
   overflow: hidden;
   text-overflow: ellipsis;

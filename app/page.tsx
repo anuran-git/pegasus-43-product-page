@@ -6,21 +6,22 @@ export default function Page() {
   return (
     <main className="page">
       {/* 1. Photo: fixed 375 x 300 box, so nothing below moves when the image loads late. */}
-      <div className="photo">
+      <div className="photo" data-testid="product-photo">
         <Image
           src={product.image.src}
           alt={product.image.alt}
           fill
           priority
+          fetchPriority="high"
           sizes="375px"
           className="photo-img"
         />
       </div>
 
       {/* 2. Name and price: 48 px. */}
-      <header className="title-row">
+      <header className="title-row" data-testid="product-title">
         <h1 className="name">{product.name}</h1>
-        <p className="price">{formatPrice(product.price)}</p>
+        <p className="price" data-testid="product-price">{formatPrice(product.price)}</p>
       </header>
 
       {/* 3. Sizes: first row of 44 px buttons ends at 392 px. */}

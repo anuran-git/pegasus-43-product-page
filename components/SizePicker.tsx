@@ -11,7 +11,7 @@ export default function SizePicker({ sizes }: { sizes: SizeRow[] }) {
 
   return (
     <div className="sizes">
-      <div role="group" aria-label="Select size" className="size-grid">
+      <div role="group" aria-label="Select size" className="size-grid" data-testid="size-grid">
         {sizes.map((s) => {
           const soldOut = isSoldOut(s);
           const low = !soldOut && s.stock_status === "low_stock";
@@ -24,6 +24,7 @@ export default function SizePicker({ sizes }: { sizes: SizeRow[] }) {
               key={s.sku}
               type="button"
               className="size"
+              data-testid="size-button"
               disabled={soldOut}
               aria-pressed={selected === s.sku}
               aria-label={label}
