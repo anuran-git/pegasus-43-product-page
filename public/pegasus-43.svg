@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="600" viewBox="0 0 750 600" role="img" aria-label="Placeholder running shoe">
+  <rect width="750" height="600" fill="#eeeeee"/>
+  <g transform="translate(95 170)">
+    <path d="M20 250 C10 250 0 240 5 225 L30 175 C40 155 60 150 85 148 L230 140 C260 100 290 40 330 30 C360 22 380 40 395 70 C420 120 470 150 540 165 C580 173 600 195 600 225 C600 245 585 255 560 255 L40 258 Z" fill="#1a1a1a"/>
+    <path d="M10 232 L600 228 C602 250 590 268 565 270 L35 274 C15 274 5 260 10 232 Z" fill="#ffffff" stroke="#cfcfcf" stroke-width="3"/>
+    <path d="M150 205 C230 185 330 150 410 110" fill="none" stroke="#d7ff3a" stroke-width="12" stroke-linecap="round"/>
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <line x1="300" y1="70" x2="345" y2="95"/>
+      <line x1="285" y1="95" x2="330" y2="120"/>
+      <line x1="268" y1="120" x2="313" y2="145"/>
+    </g>
+  </g>
+  <text x="375" y="560" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#8a8a8a">Placeholder image: replace public/pegasus-43.svg</text>
+</svg>

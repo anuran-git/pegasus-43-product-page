@@ -1,0 +1,242 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #6b6b6b;
+  --line: #d9d9d9;
+  --photo-bg: #f2f2f2;
+  --disabled-bg: #f4f4f4;
+  --disabled-text: #a8a8a8;
+  --accent: #111111;
+  --low: #d43f21;
+
+  /* Layout budget from the plan: 300 + 48 + 44 = 392 px. */
+  --page-width: 375px;
+  --photo-h: 300px;
+  --title-h: 48px;
+  --size-h: 44px;
+  --gutter: 16px;
+  --gap: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.page {
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+/* 1. Photo: the box is 300 px tall before the image arrives. */
+.photo {
+  position: relative;
+  width: 100%;
+  height: var(--photo-h);
+  background: var(--photo-bg);
+  overflow: hidden;
+}
+
+.photo-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 2. Name and price: exactly 48 px. */
+.title-row {
+  height: var(--title-h);
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name,
+.price {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3. Sizes: 4 columns, 44 px rows, 8 px gaps. */
+.sizes {
+  padding: 0 var(--gutter);
+}
+
+.size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: var(--size-h);
+  gap: var(--gap);
+}
+
+.size {
+  position: relative;
+  height: var(--size-h);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.size-m {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.size-w {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.size:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.size:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.size[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+}
+
+/* Low stock: a small dot, no change in height. */
+.size[data-low]::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--low);
+}
+
+/* Sold out: greyed out, struck through, not tappable. */
+.size:disabled {
+  cursor: not-allowed;
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.5px),
+      var(--disabled-text) calc(50% - 0.5px),
+      var(--disabled-text) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    var(--disabled-bg);
+  border-color: var(--disabled-bg);
+}
+
+.size:disabled .size-m,
+.size:disabled .size-w {
+  color: var(--disabled-text);
+}
+
+.size-status {
+  min-height: 20px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.colorway {
+  margin: 4px var(--gutter) 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 4 and 5. Reviews and tech copy. */
+.section {
+  margin-top: 24px;
+  padding: 16px var(--gutter) 0;
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.section p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.reviews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reviews li + li {
+  margin-top: 16px;
+}
+
+.stars {
+  letter-spacing: 2px;
+}
+
+.review-title {
+  font-weight: 600;
+}
+
+.tech {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.tech summary {
+  min-height: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --text: #f2f2f2;
+    --muted: #a3a3a3;
+    --line: #3a3a3a;
+    --photo-bg: #1d1d1d;
+    --disabled-bg: #1f1f1f;
+    --disabled-text: #5c5c5c;
+    --accent: #f2f2f2;
+    --low: #ff6a4d;
+  }
+}
