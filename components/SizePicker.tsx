@@ -15,9 +15,9 @@ export default function SizePicker({ sizes }: { sizes: SizeRow[] }) {
         {sizes.map((s) => {
           const soldOut = isSoldOut(s);
           const low = !soldOut && s.stock_status === "low_stock";
-          const label =
-            `Men's ${fmt(s.size_us_men)}, women's ${fmt(s.size_us_women)}` +
-            (soldOut ? ", sold out" : low ? `, only ${s.stock_quantity} left` : "");
+          // Spoken name starts with the visible text ("M 3.5 W 5"), so voice
+          // control users can say what they see; stock status is added after.
+          const status = soldOut ? ", sold out" : low ? `, only ${s.stock_quantity} left` : "";
 
           return (
             <button
@@ -27,12 +27,12 @@ export default function SizePicker({ sizes }: { sizes: SizeRow[] }) {
               data-testid="size-button"
               disabled={soldOut}
               aria-pressed={selected === s.sku}
-              aria-label={label}
               data-low={low || undefined}
               onClick={() => setSelected(s.sku)}
             >
               <span className="size-m">M {fmt(s.size_us_men)}</span>
               <span className="size-w">W {fmt(s.size_us_women)}</span>
+              {status && <span className="sr-only">{status}</span>}
             </button>
           );
         })}
