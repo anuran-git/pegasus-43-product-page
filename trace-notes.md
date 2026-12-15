@@ -8,6 +8,7 @@ Notes from checking whether anything moves the size grid (`data-testid="size-gri
 |---|---|---|---|---|---|
 | Before changes | 348 px from top, 16 px from left | **0 px** | none | 0.00 | 2,742 ms |
 | After changes | 348 px from top, 16 px from left | **0 px** | none | 0.00 | ~2,000 ms |
+| After launch (live URL) | 348 px from top, 16 px from left | **0 px** | none | 0.00 | 1,388 ms |
 
 **Nothing moved the grid, before or after.** It first appears at about 1.2 s, just before first paint, and stays in the same place until the page is fully loaded (about 13 s) and after.
 
