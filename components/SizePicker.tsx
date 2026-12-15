@@ -39,13 +39,26 @@ export default function SizePicker({ sizes }: { sizes: SizeRow[] }) {
       </div>
 
       <p className="size-status" aria-live="polite">
-        {picked
-          ? `Selected: ${picked.size_label} (EU ${picked.size_eu})` +
-            (picked.stock_status === "low_stock"
-              ? ` · only ${picked.stock_quantity} left`
-              : "")
-          : ""}
+        {picked && (
+          <>
+            {`Selected: ${picked.size_label} (EU ${picked.size_eu})`}
+            {picked.stock_status === "low_stock" && (
+              <span className="low-note">{` · Only ${picked.stock_quantity} left`}</span>
+            )}
+          </>
+        )}
       </p>
+
+      <ul className="size-key" aria-hidden="true">
+        <li>
+          <span className="key-swatch key-low" />
+          Low stock
+        </li>
+        <li>
+          <span className="key-swatch key-sold" />
+          Sold out
+        </li>
+      </ul>
     </div>
   );
 }
