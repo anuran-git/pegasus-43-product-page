@@ -1,3 +1,5 @@
+**Lighthouse (mobile, 15 Dec 2026):** Performance 100 · Accessibility 100 · Best practices 100 · SEO 100 · [Full report](https://anuran-git.github.io/pegasus-43-product-page/lighthouse/report.html) ([HTML](public/lighthouse/report.html), [JSON](public/lighthouse/report.json))
+
 # Pegasus 43 product page
 
 A 375 px phone product page for the Pegasus 43 (Black/White-Volt), built with Next.js. Sizes and stock come from `data/pegasus-43-stock.json`.
