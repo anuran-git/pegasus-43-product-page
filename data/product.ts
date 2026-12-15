@@ -40,7 +40,8 @@ export const product = {
   launchDate: first.launch_date,
   image: {
     // Replace public/pegasus-43.svg with your own product photo.
-    src: "/pegasus-43.svg",
+    // Base path is set for the GitHub Pages build; empty everywhere else.
+    src: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/pegasus-43.svg`,
     alt: `${first.product_name} running shoe in ${first.colorway}`,
   },
 };
