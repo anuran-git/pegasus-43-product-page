@@ -4,11 +4,13 @@ Notes from checking whether anything moves the size grid (`data-testid="size-gri
 
 ## Result
 
-| | Grid position | Grid moved | Layout shifts | CLS | Largest paint |
-|---|---|---|---|---|---|
-| Before changes | 348 px from top, 16 px from left | **0 px** | none | 0.00 | 2,742 ms |
-| After changes | 348 px from top, 16 px from left | **0 px** | none | 0.00 | ~2,000 ms |
-| After launch (live URL) | 348 px from top, 16 px from left | **0 px** | none | 0.00 | 1,388 ms |
+| | Grid position | Grid height | Grid moved | Layout shifts | CLS | Largest paint |
+|---|---|---|---|---|---|---|
+| Before changes | 348 px from top, 16 px from left | 356 px* | **0 px** | none | 0.00 | 2,742 ms |
+| After changes | 348 px from top, 16 px from left | 356 px* | **0 px** | none | 0.00 | ~2,000 ms |
+| After launch (live URL) | 348 px from top, 16 px from left | 356 px | **0 px** | none | 0.00 | 1,388 ms |
+
+\* Not recorded in those runs. Worked out from the layout, which was the same in every version: 26 sizes in 4 columns make 7 rows, and 7 × 44 px + 6 × 8 px gaps = 356 px. The live URL height was measured.
 
 **Nothing moved the grid, before or after.** It first appears at about 1.2 s, just before first paint, and stays in the same place until the page is fully loaded (about 13 s) and after.
 
