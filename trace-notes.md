@@ -103,8 +103,20 @@ Two parts of this didn't match the page, so I asked about them first:
 
 **Changed:** added this file.
 
+### 5. Launch on Vercel and run Lighthouse
+
+> Based on Pegasus Size and Stock Snapshot, 8 December 2026, deploy to Vercel through GitHub and then run Lighthouse on the live URL. Sold-out sizes should be greyed out and disabled. Low-stock sizes should be highlighted.
+
+**What changed:**
+
+- Live URL: https://pegasus-43-product-page-ic97.vercel.app/
+- Mobile Lighthouse scores from the live URL:
+  - Performance: 100
+  - Accessibility: 100
+  - Best practices: 100
+  - SEO: 100
+
 ## Open items
 
 - Replace the four guessed test ids (`product-photo`, `product-title`, `product-price`, `size-button`) with the names from "Web Platform Slow 4G Mobile Check Profile" once you have it.
-- Run Lighthouse on a production build (`npm run build && npm start`) to check `performance_score_min: 90`.
 - To match 150 ms / 1638.4 Kbps exactly, use Lighthouse's own mobile throttling or set custom network conditions in DevTools.
