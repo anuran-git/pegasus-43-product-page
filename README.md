@@ -36,4 +36,4 @@ Open http://localhost:3000 with your browser at phone width (375 px).
 - `app/globals.css`: styles and the 300 / 48 / 44 px layout sizes.
 - `data/pegasus-43-stock.json`: the size and stock list.
 - `data/product.ts`: product info, plus empty `reviews` and `techCopy` lists to fill in.
-- `public/pegasus-43.jpeg`: product photo (1280 × 1280), set by `image.src` in `data/product.ts`.
+- `public/pegasus-43.webp`: product photo (1280 × 1280, WebP), set by `image.src` in `data/product.ts`.
