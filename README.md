@@ -1,3 +1,5 @@
+**Live site:** https://pegasus-43-product-page-ic97.vercel.app/
+
 **Lighthouse (mobile, 15 Dec 2026):** Performance 100 · Accessibility 100 · Best practices 100 · SEO 100 · [Full report](https://anuran-git.github.io/pegasus-43-product-page/lighthouse/report.html) ([HTML](public/lighthouse/report.html), [JSON](public/lighthouse/report.json))
 
 # Pegasus 43 product page
